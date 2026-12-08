@@ -1,0 +1,20 @@
+# Bugfixes
+
+Behobene Fehler, neueste zuerst. Eine Zeile pro Fix: Version, Beschreibung, Ursache.
+
+| Version | Fehler | Ursache |
+| --- | --- | --- |
+| 0.1.24-alpha.1 | Eigene Flüsternachricht erschien nicht sofort im Chat+-Fenster | Bei offenem Personen-Reiter blendet der Personenfilter alle Zeilen anderer Personen aus, auch eigene; wer per Antworten-Taste, /w oder Namenslink jemand anderem schrieb, sah die Zeile erst nach einem Reiterwechsel. Jetzt wechselt das Fenster einen Frame später zu dieser Person (Verlauf ist dann gespeichert, keine Doppelzeile); hochgescrollt springt es nach unten |
+| 0.1.24-alpha.1 | Flüstern und Battle.net-Flüstern erschienen weiter im Allgemein-Chat | Blizzard speichert Chatgruppen pro Charakter, Chat+ schaltete sie nur einmal pro Account ab (erster Charakter). Jetzt bei jedem Login, solange das Chat+-Fenster an ist |
+| 0.1.23-alpha.1 | Flüstern an einen Charakter per Rechtsklick ging nicht | Blizzards `SendTell` schreibt „/w Name “ in die Eingabe und wertet sie aus; ein Name mit Leerzeichen (Forever, z. B. „Kaiwan Hasturi“) wird dabei nach dem ersten Wort abgeschnitten. Chat+ setzt Chatart und Ziel jetzt direkt; Namenslinks mit Leerzeichen nutzen den eigenen Flüster-Link |
+| 0.1.20-alpha.1 | „Nachricht anzeigen“ bei einer als anstößig markierten Flüsternachricht tat nichts | Blizzard ersetzt nur Zeilen, die es selbst mit Ereignisdaten (lineID) eingefügt hat; die Messenger-Zeilen von Chat+ haben keine. Jetzt merkt sich Chat+ die lineID, hängt sich nachträglich an `C_ChatInfo.UncensorChatLine` und setzt den echten Text in Verlauf und Fenster |
+| 0.1.17-alpha.1 | Nach Neustart/Login stand der ganze Flüsterverlauf im Allgemein-Chat | Die Wiedergabe nach dem Login sucht Fenster mit Flüstern; außer dem Chat+-Fenster hat keins mehr Flüstern, und dann griff der Rückfall auf das Standardfenster (Allgemein). Die automatische Wiedergabe hat jetzt keinen Rückfall mehr |
+| 0.1.13-alpha.1 | Eigene Zeilen endeten weiterhin unterschiedlich weit rechts, kurze Zeilen weiter links | Der Platzhalter-Spacer wird anders skaliert als die gemessene Textbreite; der Fehler wuchs mit dem freien Platz. Eigene Zeilen werden jetzt über die Zeile selbst rechtsbündig gesetzt (JustifyH RIGHT im Display-Callback des ScrollingMessageFrame), ganz ohne Messen |
+| 0.1.11-alpha.1 | Eigene Zeilen endeten unterschiedlich weit rechts | Breite mit einem FontString an UIParent gemessen; bei skaliertem Chatfenster zu kurz, Fehler wuchs mit der Zeilenlänge. Jetzt Messung im Chatfenster selbst |
+| 0.1.10-alpha.1 | Flüstern an einen Charakter ging an „Name-Realm“ statt nur an den Namen | Charakter-Reiter übergaben den Partnerschlüssel mit Realm; auf dem eigenen Realm jetzt nur der Name |
+| 0.1.8-alpha.1 | „Kein Spieler mit dem Namen … online“ beim Flüstern an den gespielten Charakter | Charakter-Eintrag auch angeboten, wenn der Freund eine andere Spielversion/Realmgruppe, Region oder Fraktion spielt; jetzt nur bei gleicher wowProjectID, Region, realmID > 0 und Fraktion (wie Blizzards CanCooperateWithGameAccount) |
+| 0.1.6-alpha.1 | Name im Reiter rutschte nach dem Anklicken nach oben | Layout setzt den Text neu, während der Knopf noch gedrückt ist; die Engine nimmt danach den Drück-Versatz vom neuen Platz zurück. Versatz jetzt 0 |
+| 0.1.5-alpha.1 | ADDON_ACTION_FORBIDDEN: ChatPlus rief `SearchFriends()` auf | Aufruf von `FriendsListButtonMixin:OnEnter` und Umhängen von `FriendsTooltip` aus Addon-Code verseuchte die Freundesliste; Freundesinfos jetzt als eigene Zeilen im GameTooltip |
+| 0.1.4-alpha.1 | Freundes-Tooltip am Chat+-Reiter erschien nicht | `FriendsTooltip` ist ein Kind von `FriendsFrame` und bei geschlossener Freundesliste unsichtbar; wird beim Überfahren an UIParent geliehen und danach zurückgegeben |
+| 0.1.2-alpha.1 | Chat+-Fenster blieb beim ersten Start am allgemeinen Chat angedockt | Abdocken nur direkt nach dem Anlegen; Blizzard dockt neue Fenster an und stellt das Dock nach dem Login wieder her |
+| 0.1.2-alpha.1 | Chat+-Fenster bekam in 12.0 die Standardkanäle (Sagen, Gilde, ...) | `ChatFrame_AddMessageGroup` & Co. gibt es in 12.0 nicht mehr, nur noch als Methoden am Chatfenster |

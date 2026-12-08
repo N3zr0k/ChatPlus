@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cff8EC5E8Chat+|r
+## Notes: Keeps your whispers, adds date lines, chat search, clickable links and easy copying to the normal chat frame.
+## Notes-deDE: Speichert Flüsternachrichten, ergänzt Datumslinien, Chatsuche, klickbare Links und einfaches Kopieren im normalen Chatfenster.
+## Notes-frFR: Conserve vos chuchotements et ajoute lignes de date, recherche, liens cliquables et copie facile à la fenêtre de discussion.
+## Author: N3zr0k
+## Version: 0.1.30-alpha.1
+## IconTexture: Interface\AddOns\ChatPlus\Media\Icon
+## X-License: MIT
+## X-Website: https://github.com/N3zr0k/ChatPlus
+## OptionalDeps: BugLab
+## SavedVariables: ChatPlus_Settings, ChatPlus_History
+## AddonCompartmentFunc: ChatPlus_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: ChatPlus_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: ChatPlus_OnAddonCompartmentLeave
+
+ChatPlus.xml

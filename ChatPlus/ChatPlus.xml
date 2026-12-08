@@ -1,0 +1,11 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Include file="Libs.xml"/>
+	<Script file="Locales\enUS.lua"/>
+	<Script file="Locales\deDE.lua"/>
+	<Script file="Locales\frFR.lua"/>
+	<Script file="Core\Core.lua"/>
+	<Include file="Core\Helper\Helper.xml"/>
+	<Script file="Core\Options.lua"/>
+	<Script file="Core\Commands.lua"/>
+	<Include file="Modules\Modules.xml"/>
+</Ui>

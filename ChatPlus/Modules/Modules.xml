@@ -1,0 +1,12 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="History.lua"/>
+	<Script file="DateLine.lua"/>
+	<Script file="Links.lua"/>
+	<Script file="Search.lua"/>
+	<Script file="Copy.lua"/>
+	<Script file="ChatButtons.lua"/>
+	<Script file="Window.lua"/>
+	<Script file="Minimize.lua"/>
+	<Script file="Menu.lua"/>
+	<Script file="Broker.lua"/>
+</Ui>

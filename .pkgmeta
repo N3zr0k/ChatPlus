@@ -1,0 +1,16 @@
+package-as: ChatPlus
+
+# The addon lives in a subfolder; the package contains only that folder.
+move-folders:
+  ChatPlus/ChatPlus: ChatPlus
+
+ignore:
+  - .github
+  - .tests
+  - documentation
+  - README.md
+  - CHANGELOG.md
+  - BUGFIX.md
+  - CLAUDE.md
+  - .luacheckrc
+  - .gitignore
