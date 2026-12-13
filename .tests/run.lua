@@ -648,6 +648,13 @@ do
 	check("battle.net line marked in mixed chat", W.frame.lines[1]:find("Battleneticon", 1, true) ~= nil)
 	check("own line names the recipient", W.frame.lines[1]:find("[Zoe]|h: ", 1, true) ~= nil, W.frame.lines[1])
 	check("battle.net own line without class colors", W.frame.lines[1]:find("Battleneticon:0|t Sven an |H", 1, true) ~= nil and not W.frame.lines[1]:find("|h|c", 1, true), W.frame.lines[1])
+	BNGetInfo = function() return 1, "Nezrok#2345" end
+	filters.CHAT_MSG_BN_WHISPER_INFORM(W.frame, "CHAT_MSG_BN_WHISPER_INFORM", "bn acc", "", nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 7)
+	check("battle.net own line uses account name without number", W.frame.lines[1]:find("Battleneticon:0|t Nezrok an |H", 1, true) ~= nil and not W.frame.lines[1]:find("#2345", 1, true), W.frame.lines[1])
+	local oldBn = Hm:FormatOwn({ t = 0, m = "alt", o = true, p = "BN:Zoe#1234", bn = true, me = "Sven" }, "%H:%M")
+	check("older battle.net own line shows account name", oldBn:find("Nezrok an |H", 1, true) ~= nil, oldBn)
+	check("account name stored for battle.net line", (Hm:OwnCharacter(true)) == "Nezrok" and (Hm:OwnCharacter(false)) == "Sven")
+	BNGetInfo = nil
 	local charLine = Hm:FormatOwn({ t = 0, m = "x", o = true, p = "Anna-Blackmoore", c = "PRIEST", me = "Sven", mc = "MAGE" }, "%H:%M")
 	check("character own line in class colors", charLine:find("WoWicon:0|t |c%x+Sven|r an |Hplayer:Anna|h|c") ~= nil, charLine)
 	local favList = ChatPlus_Settings.window.favorites
@@ -1055,6 +1062,50 @@ do
 	Mn:CancelTimer()
 	C_Timer.NewTimer = nil
 	W:ActivateSlot("all")
+end
+
+-- Name tooltips: guild members and friends get one, others nothing.
+do
+	local NT = CP:GetModule("NameTooltip")
+	local guildian = { "Gerda-Blackmoore", "Offizier", 1, 60, "Krieger", "Orgrimmar", "Tank", "geheim", true, 0, "WARRIOR" }
+	local away = { "Otto-Blackmoore", "Mitglied", 3, 42, "Jäger", "", "", "", false, 0, "HUNTER" }
+	IsInGuild = function() return true end
+	GetGuildInfo = function() return "Die Gilde" end
+	GetNumGuildMembers = function() return 2 end
+	GetGuildRosterInfo = function(i) return unpack(i == 1 and guildian or away) end
+	GetGuildRosterLastOnline = function() return 0, 0, 3, 5 end
+	C_GuildInfo = { CanViewOfficerNote = function() return false end }
+	local savedNum = C_FriendList.GetNumFriends
+	C_FriendList.GetNumFriends = function() return 0 end
+	local savedBN = BNGetNumFriends
+	BNGetNumFriends = function() return 0 end
+	NT:GUILD_ROSTER_UPDATE()
+
+	local lines = {}
+	local tip = { AddLine = function(_, text) lines[#lines + 1] = text end }
+	local key, character = NT:Resolve("player:Gerda-Blackmoore:12:GUILD")
+	check("player link resolved", key == "Gerda-Blackmoore" and character == "Gerda-Blackmoore")
+	check("guild member gets tooltip", NT:Fill(tip, key, character))
+	local text = table.concat(lines, "\n")
+	check("guild tooltip lines", text:find("Rang: Offizier", 1, true) and text:find("Stufe 60 Krieger", 1, true)
+		and text:find("Orgrimmar", 1, true) and text:find("Tank", 1, true), text)
+	check("officer note hidden without right", not text:find("geheim", 1, true))
+	lines = {}
+	C_GuildInfo.CanViewOfficerNote = function() return true end
+	NT:Fill(tip, "Otto", "Otto")
+	text = table.concat(lines, "\n")
+	check("last online for offline member", text:find("vor 3 Tag", 1, true), text)
+	lines = {}
+	check("stranger gets no tooltip", not NT:Fill(tip, "Fremder", "Fremder") and #lines == 0)
+	check("secret link ignored", NT:Resolve(secret) == nil)
+
+	ChatPlus_Settings.links.nameTooltip = false
+	check("option off by setting", ChatPlus_Settings.links.nameTooltip == false)
+	ChatPlus_Settings.links.nameTooltip = true
+	C_FriendList.GetNumFriends = savedNum
+	BNGetNumFriends = savedBN
+	IsInGuild = nil
+	NT:GUILD_ROSTER_UPDATE()
 end
 
 print(("passed %d, failed %d"):format(passed, failed))

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.32-alpha.1
+- Mouse over a player name in any chat shows a tooltip for friends (status, character, zone, note, broadcast) and guild members (rank, level, class, zone or last online, note, officer note if allowed); other players get none. Option under Links, on by default.
+
+## 0.1.31-alpha.1
+- Own Battle.net whispers in the Chat+ window show your Battle.net account name (without #number) instead of the character name.
+
 ## 0.1.30-alpha.1
 - Minimap icon 3 px smaller (15 px) so the logo sits inside the round border.
 - The Chat+ entry in the AddOns list of the settings window shows the logo.

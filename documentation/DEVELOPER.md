@@ -18,6 +18,7 @@ ChatPlus/
     History.lua       Flüstern speichern und im Chat wiedergeben
     DateLine.lua      Datumslinie um Mitternacht und nach dem Verlauf
     Links.lua         URL-Filter, Klick auf eigene Links, Strg+C beim Hovern
+    NameTooltip.lua   Tooltip bei Maus über Spielernamen (Freunde, Gilde); Hook OnHyperlinkEnter/Leave, Gildenliste als Cache (veraltet bei GUILD_ROSTER_UPDATE)
     Search.lua        Suchleiste über dem Chatfenster
     Copy.lua          Kopieransicht über dem Chatfenster
     ChatButtons.lua   Such- und Kopier-Button je Chatfenster

@@ -535,6 +535,9 @@ do
 	local _, afterHover = CreateCheckbox(panel, afterURL, L.OPT_HOVER_COPY, L.OPT_HOVER_COPY_DESC,
 		function() return db().links.hoverCopy end,
 		function(value) db().links.hoverCopy = value end)
+	_, afterHover = CreateCheckbox(panel, afterHover, L.OPT_NAME_TOOLTIP, L.OPT_NAME_TOOLTIP_DESC,
+		function() return db().links.nameTooltip end,
+		function(value) db().links.nameTooltip = value end)
 
 	-- Chat frame buttons
 	local buttonSection = CreateSection(panel, afterHover, L.SECTION_BUTTONS)

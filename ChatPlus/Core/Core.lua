@@ -226,6 +226,8 @@ ChatPlus.defaults = {
 	links = {
 		urls = true,
 		hoverCopy = true,
+		-- Tooltip on player names in the chat for friends and guild members.
+		nameTooltip = true,
 	},
 	buttons = {
 		copy = true,

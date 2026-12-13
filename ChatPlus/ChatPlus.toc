@@ -4,7 +4,7 @@
 ## Notes-deDE: Speichert Flüsternachrichten, ergänzt Datumslinien, Chatsuche, klickbare Links und einfaches Kopieren im normalen Chatfenster.
 ## Notes-frFR: Conserve vos chuchotements et ajoute lignes de date, recherche, liens cliquables et copie facile à la fenêtre de discussion.
 ## Author: N3zr0k
-## Version: 0.1.30-alpha.1
+## Version: 0.1.32-alpha.1
 ## IconTexture: Interface\AddOns\ChatPlus\Media\Icon
 ## X-License: MIT
 ## X-Website: https://github.com/N3zr0k/ChatPlus

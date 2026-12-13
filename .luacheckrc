@@ -28,10 +28,10 @@ read_globals = {
 	"NUM_CHAT_WINDOWS", "GetChatWindowInfo", "FCF_OpenNewWindow", "FCF_OpenTemporaryWindow", "IsCombatLog", "CHAT_FRAMES",
 	"ChatFrameUtil", "UnitClass", "GetRealmID", "UnitFactionGroup", "ChatFrame_SendTell", "ChatFrame_SendBNetTell", "ChatFrame_ContainsMessageGroup", "ChatFrame_AddMessageEventFilter", "DEFAULT_CHAT_FRAME",
 	"hooksecurefunc", "ChatTypeInfo", "Ambiguate", "C_ClassColor", "RAID_CLASS_COLORS", "GetPlayerInfoByGUID",
-	"C_BattleNet", "BNGetFriendInfoByID", "UnitFullName", "UnitName", "GetRealmName",
+	"C_BattleNet", "BNGetFriendInfoByID", "BNGetInfo", "UnitFullName", "UnitName", "GetRealmName",
 	"CHAT_WHISPER_GET", "CHAT_WHISPER_INFORM_GET", "CHAT_BN_WHISPER_GET", "CHAT_BN_WHISPER_INFORM_GET",
 	"StaticPopup_Show", "CLOSE", "YES", "NO", "ChatFontNormal", "GetCurrentKeyBoardFocus", "IsControlKeyDown",
 	"IsMetaKeyDown", "IsShiftKeyDown", "BackdropTemplateMixin", "InCombatLockdown", "Settings",
 	"InterfaceOptions_AddCategory", "InterfaceOptionsFrame_OpenToCategory", "strtrim", "date", "time",
-	"FCF_UnDockFrame", "FCF_MinimizeFrame", "FCF_MaximizeFrame", "FCF_Close", "GetMouseFoci", "GetMouseFocus", "ChatEdit_GetActiveWindow", "FCF_SetLocked", "FCF_SavePositionAndDimensions", "FCF_DockUpdate", "GetNormalizedRealmName", "Menu", "MenuUtil", "DEFAULT_TAB_SELECTED_COLOR_TABLE", "NORMAL_FONT_COLOR", "GameFontNormalSmall",
+	"FCF_UnDockFrame", "IsInGuild", "GetNumGuildMembers", "GetGuildRosterInfo", "GetGuildRosterLastOnline", "GetGuildInfo", "C_GuildInfo", "GuildRoster", "CanViewOfficerNote", "FCF_MinimizeFrame", "FCF_MaximizeFrame", "FCF_Close", "GetMouseFoci", "GetMouseFocus", "ChatEdit_GetActiveWindow", "FCF_SetLocked", "FCF_SavePositionAndDimensions", "FCF_DockUpdate", "GetNormalizedRealmName", "Menu", "MenuUtil", "DEFAULT_TAB_SELECTED_COLOR_TABLE", "NORMAL_FONT_COLOR", "GameFontNormalSmall",
 }

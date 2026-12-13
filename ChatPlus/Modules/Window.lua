@@ -1228,7 +1228,7 @@ local function ShowMessenger(frame, event, message, key, sender, guid)
 	end
 	entry.mx = (partner and partner.mixed) or entry.ch ~= nil
 	if info.o then
-		entry.me, entry.mc = history:OwnCharacter()
+		entry.me, entry.mc = history:OwnCharacter(info.bn)
 	end
 	local line, r, g, b
 	if info.o then

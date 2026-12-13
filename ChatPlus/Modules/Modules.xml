@@ -2,6 +2,7 @@
 	<Script file="History.lua"/>
 	<Script file="DateLine.lua"/>
 	<Script file="Links.lua"/>
+	<Script file="NameTooltip.lua"/>
 	<Script file="Search.lua"/>
 	<Script file="Copy.lua"/>
 	<Script file="ChatButtons.lua"/>

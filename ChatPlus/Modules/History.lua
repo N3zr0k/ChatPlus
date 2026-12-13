@@ -448,7 +448,7 @@ function History:OnWhisper(event, text, sender, _, _, _, _, _, _, _, _, lineID, 
 		partner.mixed = true
 	end
 	if info.outgoing then
-		entry.me, entry.mc = self:OwnCharacter()
+		entry.me, entry.mc = self:OwnCharacter(info.bn)
 	end
 	partner[#partner + 1] = entry
 	Trim(partner)
@@ -594,8 +594,30 @@ local function BattleNetName(entry, classFile)
 	return "|H" .. History.TELL_PREFIX .. entry.p .. "|h" .. ClassColored("[" .. History:DisplayName(entry.p) .. "]", classFile) .. "|h"
 end
 
--- Own character for own lines: name and class, stored with the line since the history is account-wide.
-local function OwnCharacter()
+-- Own Battle.net account name: on Battle.net the player writes as the account, not as the character. Only the name
+-- part of the BattleTag, like the partner side. nil when Battle.net is unreachable (offline, API missing).
+local function OwnBattleNetName()
+	if not BNGetInfo then
+		return nil
+	end
+	local ok, _, battleTag = pcall(BNGetInfo)
+	local tag = ok and ChatPlus:SafeString(battleTag)
+	if not tag or tag == "" then
+		return nil
+	end
+	return tag:match("^([^#]+)") or tag
+end
+History.OwnBattleNetName = OwnBattleNetName
+
+-- Own writer for own lines, stored with the line since the history is account-wide: the character with its class,
+-- or for lines sent over Battle.net (`battleNet`) the account name without class.
+local function OwnCharacter(battleNet)
+	if battleNet then
+		local account = OwnBattleNetName()
+		if account then
+			return account, nil
+		end
+	end
 	local name = ChatPlus:SafeString(UnitName and UnitName("player")) or "?"
 	local _, classFile = nil, nil
 	if UnitClass then
@@ -666,18 +688,21 @@ function History:FormatOwn(entry, timeFormat)
 	end
 	local stamp = ChatPlus:Colorize(strtrim and strtrim(date(timeFormat, entry.t)) or date(timeFormat, entry.t), "neutralDark")
 	local head
-	if entry.me then
-		local battleNet = entry.bn and not entry.ch
-		head = L.OWN_LINE:format(battleNet and entry.me or ClassColored(entry.me, entry.mc), target)
+	local battleNet = entry.bn and not entry.ch
+	-- Battle.net lines show the account name, also for older lines stored with the character that sent them.
+	local writer = battleNet and OwnBattleNetName() or entry.me
+	if writer then
+		head = L.OWN_LINE:format(battleNet and writer or ClassColored(writer, entry.mc), target)
 	else
 		head = (CHAT_WHISPER_INFORM_GET or "To %s: "):format(target)
 	end
 	return icon .. head .. message .. "  " .. stamp, ChatColor(OwnChatType(entry))
 end
 
--- Own character fields for a new own line (also used for live lines in the Chat+ window).
-function History:OwnCharacter()
-	return OwnCharacter()
+-- Own writer fields for a new own line (also used for live lines in the Chat+ window); `battleNet` for lines sent
+-- over Battle.net.
+function History:OwnCharacter(battleNet)
+	return OwnCharacter(battleNet)
 end
 
 -- Frames that show whispers; without any, the default chat frame gets the history.
